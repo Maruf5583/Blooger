@@ -1,0 +1,45 @@
+﻿@model Blogger.Models.Users
+
+@{
+    ViewData["Title"] = "Delete User";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-danger text-white text-center">
+                    <h4 class="mb-0">⚠️ Delete User</h4>
+                </div>
+
+                <div class="card-body p-4 text-center">
+                    <p class="fs-5">
+                        Are you sure you want to delete the user:
+                        <strong>@Model.FullName</strong> (<em>@Model.Email</em>) ?
+                    </p>
+
+                    <form asp-action="Delete" method="post">
+                        @* Hidden field for user Id *@
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="d-flex justify-content-center gap-3 mt-4">
+                            <button type="submit" class="btn btn-danger btn-lg"
+                                 @Model.UserName>
+                                🗑️ Yes, Delete
+                            </button>
+                            <a asp-action="List" class="btn btn-secondary btn-lg">
+                                ❌ Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,111 @@
+﻿@model Blogger.ViewModels.Role.RoleviewM0del
+
+@{
+    ViewData["Title"] = "Edit ROle";
+}
+
+<div class="container mt-2">
+    <div class="row justify-content-center">
+        <div class="col-lg-10 col-md-10">
+
+            <div class="card shadow-sm border-0 rounded-5 p-3">
+
+                <!-- Header -->
+                <div class="card-header bg-li text-white rounded-top-2 text-center py-1">
+                    <h5 class="mb-0 fw-semibold">
+
+                        <i class="bi bi-pencil-square me-2"></i> Edit Role
+                    </h5>
+                </div>
+
+                <!-- Body -->
+                <div class="card-body p-5">
+                    <h2 class=""> Edit ->@Model.RoleName</h2>
+
+                    <form asp-action="EditRole" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <!-- Role ID (Visible but Readonly) -->
+                        <div class="mb-4">
+                            <label asp-for="RoleId" class="form-label fw-semibold fs-6">Role ID</label>
+                            <input asp-for="RoleId"
+                                   class="form-control rounded-3 bg-light text-muted fs-6"
+                                   readonly />
+                        </div>
+
+                        <!-- Hidden Role Id (POST এর জন্য) -->
+                        <input type="hidden" asp-for="RoleId" />
+
+                        <!-- Role Name -->
+                        <div class="mb-4">
+                            <label asp-for="RoleName" class="form-label fw-semibold fs-6">Role Name</label>
+                            <input asp-for="RoleName"
+                                   class="form-control rounded-3 fs-6"
+                                   placeholder="Enter role name" />
+                            <span asp-validation-for="RoleName" class="text-danger fs-6"></span>
+                        </div>
+                        <div class="form-group mb-4">
+                            <label asp-for="Description" class="form-label fw-semibold"></label>
+                            <textarea asp-for="Description" class="form-control form-control-lg" placeholder="Enter your description..."></textarea>
+
+
+                            <span asp-validation-for="RoleName" class="text-danger"></span>
+                        </div>
+
+
+                        <!-- Buttons -->
+                        <div class="d-flex justify-content-between mt-5">
+                            <a asp-action="List" class="btn btn-outline-secondary rounded-pill px-5 py-2 fs-6">
+                                <i class="bi bi-arrow-left me-1"></i> Back
+                            </a>
+
+                            <button type="submit" class="btn btn-primary rounded-pill px-5 py-2 fs-6">
+                                <i class="bi bi-check-circle me-1"></i> Update
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header shadow">
+                    <h3> Users for this role</h3>
+                </div>
+
+                <div class="card-body">
+                    <ul class="list-group">
+
+                        @if (Model.Users.Any())
+                        {
+                            @foreach (var user in Model.Users)
+                            {
+                                <li class="list-group-item">
+                                    @user
+                                </li>
+                            }
+                        }
+                        else
+                        {
+                            <li class="list-group-item  text-warning">
+                                No user found.
+                            </li>
+                        }
+
+                    </ul>
+
+                   
+                </div>
+
+                <div class="card-footer">
+                    <a asp-action="EditUserRole" asp-controller="Role" asp-route-roleid="@Model.RoleId" class="btn btn-info">Add role to User</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

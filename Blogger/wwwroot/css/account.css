@@ -1,0 +1,52 @@
+﻿.account-container {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('../Img/download.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 0;
+}
+
+.account-box {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    max-width: 450px;
+    width: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+    .account-box h2 {
+        color: #2c3e50;
+        font-weight: 600;
+        margin-bottom: 30px;
+    }
+
+.btn-success {
+    background: #28a745;
+    border: none;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+    .btn-success:hover {
+        background: #218838;
+        transform: translateY(-2px);
+        transition: all 0.3s;
+    }
+
+.text-danger a {
+    color: #fff !important;
+    text-decoration: underline;
+}
+
+    .text-danger a:hover {
+        color: #ddd !important;
+    }

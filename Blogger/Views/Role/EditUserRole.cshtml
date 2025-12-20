@@ -1,0 +1,63 @@
+﻿@using Blogger.ViewModels.Role
+@model List<UserRoleViewModel>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                
+            </div>
+
+        <div class="card">
+            <form asp-action="EditUserRole" asp-controller="Role"  asp-route-roleId="@ViewBag.RoleId">
+            <div class="card-header shadow">
+                <h3>Add or Edit <span class="text-primary pt-2">@ViewBag.RoleName</span>  Role</h3>
+            </div>
+
+            <div class="card-body">
+               
+                <ul class="list-group">
+
+                    @if (Model.Any())
+                    {
+                        for (int i =0; i< Model.Count; i++)
+                        {
+                            <li class="list-group-item">
+                            <input type="hidden" asp-for="@Model[i].UserId" />
+                            <input type="checkbox" asp-for="@Model[i].Selected" />
+                            <label asp-for="@Model[i].Selected">
+                                @Model[i].UserName
+                            </label>
+
+                            </li>
+                        }
+                    }
+                    else
+                    {
+                        <li class="list-group-item  text-warning">
+                            No user found.
+                        </li>
+                    }
+
+                </ul>
+                   
+
+               
+            </div>
+
+            <div class="card-footer">
+                <button type="submit"class="btn btn-primary">Update</button>
+                <a asp-action="EditRole" asp-controller="Role" asp-route-id="@ViewBag.RoleId" class="btn btn-info">Cancel</a>
+            </div>
+             </form>
+        </div>
+        
+    </div>
+</div>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+
+     

@@ -1,0 +1,31 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - Blogger</title>
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="~/assets/images/favicon.ico">
+
+    <!-- Bootstrap CSS -->
+    <link href="~/assets/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Icons CSS -->
+    <link href="~/assets/css/icons.min.css" rel="stylesheet" />
+
+    <!-- আমাদের কাস্টম Account CSS (খুব জরুরি!) -->
+    <link href="~/css/account.css" rel="stylesheet" asp-append-version="true" />
+</head>
+<body>
+    <div class="account-container">
+        @RenderBody()
+    </div>
+
+    <!-- JavaScript -->
+    <script src="~/assets/libs/jquery/jquery.min.js"></script>
+    <script src="~/assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

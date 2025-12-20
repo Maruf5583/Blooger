@@ -1,0 +1,97 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<Users> SignInManager;
+
+<div class="vertical-menu">
+    <div class="h-100">
+
+        <div id="sidebar-menu">
+            <ul class="metismenu list-unstyled" id="side-menu">
+
+                <li class="menu-title">Menu</li>
+
+                <!-- Dashboard -->
+                <li>
+                    <a href="javascript:void(0);" class="waves-effect">
+                        <i class="bx bx-home-circle"></i>
+                        <span>Dashboards</span>
+                    </a>
+                </li>
+
+                <!-- List -->
+                <li>
+                    <a asp-controller="Post" asp-action="List" class="waves-effect">
+                        <i class="bx bx-calendar"></i>
+                        <span>List</span>
+                    </a>
+                </li>
+                @if (User.IsInRole("Admin") || User.IsInRole("Moderator"))
+                {
+                    <li>
+                        <a asp-controller="Role" asp-action="List" class="waves-effect">
+                            <i class="bx bx-calendar"></i>
+                            <span>Role</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a asp-controller="User" asp-action="List" class="waves-effect">
+                            <i class="bx bx-calendar"></i>
+                            <span>Create User</span>
+                        </a>
+                    </li>
+
+
+                }
+
+               
+                <!-- Account Section -->
+                <li class="menu-title">Account</li>
+
+                @if (SignInManager.IsSignedIn(User))
+                {
+                    <li>
+                        <form asp-controller="Account" asp-action="Logout" method="post" style="margin:0; padding:0;">
+                            <button type="submit" class="waves-effect"
+                                    style="
+                            background:none;
+                            border:none;
+                            color:#495057;
+                            width:100%;
+                            text-align:left;
+                            padding:12px 20px;
+                            font-size:14px;
+                            display:flex;
+                            align-items:center;
+                            gap:10px;
+                            cursor:pointer;
+                        ">
+                                <i class="bx bx-power-off"></i>
+                                <span>Logout</span>
+                            </button>
+                        </form>
+                    </li>
+                }
+                else
+                {
+                    <!-- Login -->
+                    <li>
+                        <a asp-controller="Account" asp-action="Login" class="waves-effect">
+                            <i class="bx bx-log-in"></i>
+                            <span>Login</span>
+                        </a>
+                    </li>
+
+                    <!-- Register -->
+                    <li>
+                        <a asp-controller="Account" asp-action="Register" class="waves-effect">
+                            <i class="bx bx-user-plus"></i>
+                            <span>Register</span>
+                        </a>
+                    </li>
+                }
+
+            </ul>
+        </div>
+
+    </div>
+</div>

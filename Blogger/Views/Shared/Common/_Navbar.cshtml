@@ -1,0 +1,169 @@
+﻿<header id="page-topbar">
+    <div class="navbar-header d-flex justify-content-between align-items-center">
+
+        <!-- LEFT SECTION -->
+        <div class="d-flex align-items-center">
+
+            <!-- LOGO -->
+            <div class="navbar-brand-box d-flex align-items-center">
+                <a href="/" class="logo logo-dark">
+                    <span class="logo-sm">
+                        <img src="/assets/images/logo.svg" height="22" alt="logo">
+                    </span>
+                    <span class="logo-lg">
+                        <img src="/assets/images/logo-dark.png" height="18" alt="logo">
+                    </span>
+                </a>
+
+                <a href="/" class="logo logo-light">
+                    <span class="logo-sm">
+                        <img src="/assets/images/logo-light.svg" height="22" alt="logo">
+                    </span>
+                    <span class="logo-lg">
+                        <img src="/assets/images/logo-light.png" height="19" alt="logo">
+                    </span>
+                </a>
+            </div>
+
+            <!-- Menu Toggle Button -->
+            <button class="btn btn-sm px-3 font-size-16 header-item" id="vertical-menu-btn">
+                <i class="fa fa-bars"></i>
+            </button>
+
+            <!-- Search Box -->
+            <form class="app-search d-none d-lg-block ms-2">
+                <div class="position-relative">
+                    <input type="text" class="form-control" placeholder="Search...">
+                    <span class="bx bx-search-alt"></span>
+                </div>
+            </form>
+
+            <!-- Mega Menu -->
+            <div class="dropdown dropdown-mega d-none d-lg-block ms-3">
+                <button class="btn header-item" data-bs-toggle="dropdown">
+                    Mega Menu <i class="mdi mdi-chevron-down"></i>
+                </button>
+
+                <div class="dropdown-menu dropdown-megamenu p-3">
+                    <div class="row">
+
+                        <div class="col-md-4">
+                            <h6 class="fw-bold">UI Components</h6>
+                            <ul class="list-unstyled">
+                                <li><a href="#">Lightbox</a></li>
+                                <li><a href="#">Range Slider</a></li>
+                                <li><a href="#">Sweet Alert</a></li>
+                                <li><a href="#">Rating</a></li>
+                                <li><a href="#">Forms</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="col-md-4">
+                            <h6 class="fw-bold">Applications</h6>
+                            <ul class="list-unstyled">
+                                <li><a href="#">Ecommerce</a></li>
+                                <li><a href="#">Calendar</a></li>
+                                <li><a href="#">Email</a></li>
+                                <li><a href="#">Projects</a></li>
+                                <li><a href="#">Contacts</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="col-md-4 text-center">
+                            <img src="/assets/images/megamenu-img.png"
+                                 class="img-fluid rounded" alt="Mega Menu">
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RIGHT SECTION -->
+        <div class="d-flex align-items-center">
+
+            <!-- Language Dropdown -->
+            <div class="dropdown d-inline-block">
+                <button class="btn header-item" data-bs-toggle="dropdown">
+                    <img src="/assets/images/flags/us.jpg" height="16" alt="lang">
+                </button>
+
+                <div class="dropdown-menu dropdown-menu-end">
+                    <a class="dropdown-item" href="#"><img src="/assets/images/flags/us.jpg" height="12"> English</a>
+                    <a class="dropdown-item" href="#"><img src="/assets/images/flags/spain.jpg" height="12"> Spanish</a>
+                    <a class="dropdown-item" href="#"><img src="/assets/images/flags/germany.jpg" height="12"> German</a>
+                    <a class="dropdown-item" href="#"><img src="/assets/images/flags/italy.jpg" height="12"> Italian</a>
+                </div>
+            </div>
+
+            <!-- Fullscreen -->
+            <button class="btn header-item d-none d-lg-inline-block" data-bs-toggle="fullscreen">
+                <i class="bx bx-fullscreen"></i>
+            </button>
+
+            <!-- Notifications -->
+            <div class="dropdown d-inline-block">
+                <button class="btn header-item noti-icon" data-bs-toggle="dropdown">
+                    <i class="bx bx-bell bx-tada"></i>
+                    <span class="badge bg-danger rounded-pill">3</span>
+                </button>
+
+                <div class="dropdown-menu dropdown-menu-lg dropdown-menu-end p-0">
+                    <div class="p-3 border-bottom">
+                        <h6 class="m-0">Notifications</h6>
+                    </div>
+
+                    <div data-simplebar style="max-height: 250px;">
+                        <a href="#" class="dropdown-item d-flex align-items-start">
+                            <div class="avatar-xs me-3">
+                                <span class="avatar-title bg-primary rounded-circle">
+                                    <i class="bx bx-cart"></i>
+                                </span>
+                            </div>
+                            <div>
+                                <h6 class="mb-1">Order Placed</h6>
+                                <small class="text-muted">3 min ago</small>
+                            </div>
+                        </a>
+
+                        <a href="#" class="dropdown-item d-flex align-items-start">
+                            <img src="/assets/images/users/avatar-3.jpg" class="rounded-circle avatar-xs me-3">
+                            <div>
+                                <h6 class="mb-1">James Lemire</h6>
+                                <small class="text-muted">1 hour ago</small>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="p-2 border-top text-center">
+                        <a href="#" class="btn btn-sm btn-light">View More</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Menu -->
+            <div class="dropdown d-inline-block">
+                <button class="btn header-item" data-bs-toggle="dropdown">
+                    <img src="/assets/images/users/avatar-1.jpg" class="rounded-circle header-profile-user">
+                    <span class="ms-1 d-none d-xl-inline-block">Henry</span>
+                    <i class="mdi mdi-chevron-down"></i>
+                </button>
+
+                <div class="dropdown-menu dropdown-menu-end">
+                    <a class="dropdown-item" href="#"><i class="bx bx-user me-1"></i> Profile</a>
+                    <a class="dropdown-item" href="#"><i class="bx bx-wallet me-1"></i> My Wallet</a>
+                    <a class="dropdown-item" href="#"><i class="bx bx-wrench me-1"></i> Settings</a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item text-danger" href="#"><i class="bx bx-power-off me-1"></i> Logout</a>
+                </div>
+            </div>
+
+            <!-- Right Sidebar Button -->
+            <button class="btn header-item noti-icon right-bar-toggle">
+                <i class="bx bx-cog bx-spin"></i>
+            </button>
+
+        </div>
+    </div>
+</header>
