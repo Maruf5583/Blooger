@@ -1,0 +1,112 @@
+﻿@model Blogger.Models.Category
+
+@{
+    ViewData["Title"] = "Create Category";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="card-title mb-0">
+                        <i class="bi bi-plus-circle"></i> Create New Category
+                    </h3>
+                </div>
+                <div class="card-body">
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show">
+                            @TempData["Success"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    <form asp-action="Create" method="post" enctype="multipart/form-data">
+                        @Html.AntiForgeryToken()
+
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                      
+                        <div class="mb-3">
+                            <label asp-for="CategoryName" class="form-label fw-bold"></label>
+                            <input asp-for="CategoryName" class="form-control" placeholder="Enter category name..." />
+                            <span asp-validation-for="CategoryName" class="text-danger small"></span>
+                        </div>
+
+                     
+                        <div class="mb-3">
+                            <label asp-for="Slug" class="form-label fw-bold"></label>
+                            <input asp-for="Slug" class="form-control" placeholder="e.g. technology-news" />
+                            <span asp-validation-for="Slug" class="text-danger small"></span>
+                        </div>
+
+                      
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label fw-bold"></label>
+                            <textarea asp-for="Description" class="form-control" rows="4" placeholder="Enter category description..."></textarea>
+                            <span asp-validation-for="Description" class="text-danger small"></span>
+                        </div>
+
+                      
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Featured Image</label>
+                            <input type="file" name="blogImage" id="blogImage" class="form-control" accept="image/*" onchange="previewImage(event)" />
+                            <div class="form-text">Supported: JPG, PNG, GIF. Max 5MB.</div>
+
+                            <div id="imagePreview" class="mt-3 text-center" style="display: none;">
+                                <img id="preview" class="img-thumbnail" style="max-width: 300px; max-height: 300px;" />
+                            </div>
+                        </div>
+
+                    
+                        <div class="mb-4">
+                            <label asp-for="Status" class="form-label fw-bold"></label>
+                            <select asp-for="Status" asp-items="Html.GetEnumSelectList<Blogger.Enum.Status>()" class="form-select">
+                                <option value="">-- Select Status --</option>
+                            </select>
+                            <span asp-validation-for="Status" class="text-danger small"></span>
+                        </div>
+
+                      
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="List" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left"></i> Back to List
+                            </a>
+                            <div>
+                                <button type="reset" class="btn btn-outline-danger me-2">
+                                    <i class="bi bi-x-circle"></i> Reset
+                                </button>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-check-circle"></i> Create Category
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function previewImage(event) {
+            const input = event.target;
+            const preview = document.getElementById('preview');
+            const previewContainer = document.getElementById('imagePreview');
+
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    preview.src = e.target.result;
+                    previewContainer.style.display = 'block';
+                }
+                reader.readAsDataURL(input.files[0]);
+            } else {
+                previewContainer.style.display = 'none';
+            }
+        }
+    </script>
+}

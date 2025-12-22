@@ -26,6 +26,7 @@ builder.Services.AddIdentity<Users,AplicationRole>(options =>
 })
 
     .AddEntityFrameworkStores<AppDbContext>()
+
     .AddDefaultTokenProviders();
 
 var app = builder.Build();

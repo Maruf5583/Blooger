@@ -22,6 +22,14 @@
             <span asp-validation-for="Slug" class="text-danger"></span>
         </div>
 
+        <div class="mb-3">
+            <label class="form-label">Category <span class="text-danger">*</span></label>
+            <select asp-for="CategoryId" class="form-select" asp-items="@ViewBag.CategoryList">
+                <option value="">-- Select a Category --</option>
+            </select>
+            <span asp-validation-for="CategoryId" class="text-danger"></span>
+        </div>
+
         <!-- Content -->
         <div class="mb-3">
             <label asp-for="Content" class="form-label"></label>

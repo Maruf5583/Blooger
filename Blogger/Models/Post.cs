@@ -32,17 +32,15 @@ namespace Blogger.Models
   
         public Status Status { get; set; }
 
-      
+
+        [Required]
         public int CategoryId { get; set; }
-
         public string UserId { get; set; }
-    
 
-        // navigation property
-
-        public Users user { get; set; }
-
-       public Post()
+        // Navigation properties
+        public virtual Category Category { get; set; }  
+        public virtual Users User { get; set; }
+        public Post()
         {
             CreatedAt = DateTime.Now;
             UpdatedAt = DateTime.Now;

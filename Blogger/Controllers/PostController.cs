@@ -4,6 +4,7 @@ using Blogger.Models;
 using Blogger.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Build.Framework;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Hosting;
@@ -23,65 +24,60 @@ namespace Blogger.Controllers
 
         private readonly IWebHostEnvironment _environment;
         
-      //  private List<Post> Posts=new List<Post>();
+   
 
         public PostController (AppDbContext context, IWebHostEnvironment environment)
         {
             _context = context;
             _environment = environment;
 
-           // Posts = PostService.Posts;
+           
         }
 
 
 
 
-        public async Task <IActionResult> List([FromQuery] string searching ,Status? status)
+        
+        public async Task<IActionResult> List([FromQuery] string searching, Status? status)
         {
+            IQueryable<Post> query = _context.Posts;
 
-            
-            var posts = _context.Posts.ToList();
+            if (!string.IsNullOrWhiteSpace(searching))
+            {
+                searching = searching.ToLower();
+                query = query.Where(x =>
+                    x.Title.ToLower().Contains(searching) ||
+                    x.Content.ToLower().Contains(searching));
+            }
+
+            if (status != null)
+            {
+                query = query.Where(x => x.Status == status);
+            }
 
            
 
-            if (string.IsNullOrWhiteSpace(searching) && status == null) { 
-            
-                posts=await _context.Posts.ToListAsync();
-              
-                _context.SaveChanges();
-            
-            }
-            else if (!string.IsNullOrWhiteSpace(searching)&& status == null)
-            {
-                posts = posts.Where(x => x.Content.ToLower().Contains(searching.ToLower()) ||
-                x.Title.ToLower().Contains(searching.ToLower())).ToList() ;
-            }
-
-            else if (string.IsNullOrWhiteSpace(searching)&& status != null)
-            {
-                posts = posts.Where(x => x.Status == status)
-               .ToList();
-            }
-
-            else
-            {
-                posts =posts.Where(x=>x.Content.ToLower().Contains(searching .ToLower()) || 
-                x.Title.ToLower().Contains(searching.ToLower()) ||x.Status== status ).ToList();
-            }
-         
-
-            
+            var posts = await query.ToListAsync();
             return View(posts);
         }
 
-        public IActionResult Create ()
+      
+        public async Task<IActionResult> Create()
         {
             
+            ViewBag.CategoryList = await _context.Categories
+                .Where(c => c.IsActive) 
+                .Select(c => new SelectListItem
+                {
+                    Value = c.Id.ToString(),
+                    Text = c.CategoryName
+                })
+                .ToListAsync();
 
             return View();
         }
 
-             [HttpPost]
+        [HttpPost]
             [ValidateAntiForgeryToken]
             public async Task<IActionResult> Create(Post post, IFormFile blogImage)
             {
@@ -99,7 +95,7 @@ namespace Blogger.Controllers
             
             
             
-            post.UserId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            post.UserId = GetUserId();
             post.Media = blogImage.FileName;
             _context.Posts.Add(post);
             await _context.SaveChangesAsync();
@@ -219,5 +215,17 @@ namespace Blogger.Controllers
 
             return RedirectToAction(nameof(List));
         }
+
+
+
+
+
+        private string GetUserId()
+        {
+            return User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        }
     }
+
+
+
 }
