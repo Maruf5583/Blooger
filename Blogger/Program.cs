@@ -14,7 +14,8 @@ builder.Services.AddIdentity<Users,AplicationRole>(options =>
 {
 
     options.Password.RequireNonAlphanumeric = false;
-    options.Password.RequiredLength = 0;
+    options.Password.RequiredLength = 6;
+    options.Password.RequireDigit = false;
     options.Password.RequireUppercase = false;
     options.Password.RequireLowercase = false;
     options.User.RequireUniqueEmail = true;

@@ -2,79 +2,100 @@
 @model List<Category>
 
 @{
-    ViewData["title"] = "list of Blog";
+    ViewData["Title"] = "All Categories";
 }
 
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h2>All blogs</h2>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">All Categories</h2>
 
-    <form class="app-search d-none d-lg-block ms-2 d-flex" method="get" asp-action="List">
-        <div class="position-relative me-2">
-            <input type="text" name="searching" class="form-control" placeholder="Search..." />
-            <span class="bx bx-search-alt"></span>
-            <select name="status" asp-items="Html.GetEnumSelectList<Status>()">
-                <option value="">Select status</option>
+    <div class="d-flex gap-2 flex-wrap">
+        <form class="d-flex gap-2" method="get" asp-action="List">
+            <input type="text" name="searching" class="form-control" placeholder="Search category..." value="@Context.Request.Query["searching"]" />
+            <select name="status" class="form-control" asp-items="Html.GetEnumSelectList<Status>()">
+                <option value="">All Status</option>
             </select>
-
-
             <button type="submit" class="btn btn-primary">
-                Search blog
+                <i class="bx bx-search-alt"></i> Search
             </button>
-        </div>
-    </form>
+        </form>
 
-    <div>
-        <a asp-action="Create" class="btn btn-success">Add New Post</a>
+        <a asp-action="Create" class="btn btn-success">
+            <i class="bx bx-plus"></i> Add New Category
+        </a>
     </div>
 </div>
 
-<table class="table shadow rounded bg-white p-3">
-    <thead>
-        <tr>
-            <th width="200">Media</th>
-            <th scope="col">Title</th>
-            <th scope="col">Published</th>
-            <th scope="col">Status</th>
-            <th scope="col">Action</th>
-        </tr>
-    </thead>
-    <tbody>
-
-        @if (Model.Any())
-        {
-            foreach (var category in Model)
+<div class="table-responsive">
+    <table class="table table-hover shadow rounded bg-white overflow-hidden">
+        <thead class="table-light">
+            <tr>
+                <th width="200">Image</th>
+                <th>Category Name</th>
+                <th>Status</th>
+                <th>Created At</th>
+                <th class="text-center">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Any())
+            {
+                foreach (var category in Model)
+                {
+                    <tr>
+                        <td>
+                            @if (!string.IsNullOrEmpty(category.FeaturedImage))
+                            {
+                                <img src="~/Imgs/Category/@category.FeaturedImage"
+                                     alt="@category.CategoryName"
+                                     asp-append-version="true"
+                                     class="rounded img-thumbnail"
+                                     style="width: 100%; max-height: 120px; object-fit: cover;" />
+                            }
+                            else
+                            {
+                                <div class="bg-light border rounded d-flex align-items-center justify-content-center text-muted"
+                                     style="height: 120px; width: 100%;">
+                                    <small>No Image</small>
+                                </div>
+                            }
+                        </td>
+                        <td class="align-middle fw-medium">@category.CategoryName</td>
+                        <td class="align-middle">
+                            <span class="badge bg-@(category.Status == Status.Published ? "success" : "warning")">
+                                @category.Status
+                            </span>
+                        </td>
+                        <td class="align-middle text-muted">
+                            @category.CreatedAt.ToString("MMM dd, yyyy<br/>hh:mm tt", System.Globalization.CultureInfo.InvariantCulture)
+                        </td>
+                        <td class="align-middle text-center">
+                            <div class="btn-group btn-group-sm" role="group">
+                                <a asp-action="Edit" asp-route-id="@category.Id" class="btn btn-primary">
+                                    Edit
+                                </a>
+                                <a asp-action="View" asp-route-id="@category.Id" class="btn btn-info text-white">
+                                    View
+                                </a>
+                                <a asp-action="Delete"
+                                   asp-route-id="@category.Id"
+                                   class="btn btn-danger"
+                                   onclick="return confirm('Are you sure you want to delete?\n\n➤ @category.CategoryName')">
+                                    Delete
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+            else
             {
                 <tr>
-                    <td>
-                        <img src="~/Imgs/Category/" alt="@category.Description" asp-append-version="true" class="w-100" />
-                    </td>
-
-                    <td>@category.CategoryName</td>
-                    <td>@category.Status</td>
-                    <td>@category.CreatedAt</td>
-
-                    <td>
-                        <a class="btn btn-sm btn-primary"
-                           asp-action="Edit"
-                           asp-route-id="@category.Id">Edit</a>
-                        <a asp-action="View" asp-route-id="@category.Id"
-                           class="btn btn-info btn-sm text-white">View</a>
-                        <a asp-action="Delete"
-                           asp-route-id="@category.Id"
-                           class="btn btn-danger btn-sm"
-                           onclick="return confirm('Confirem delete\n\n➤ @category.CategoryName')">
-                            Delete
-                        </a>>
+                    <td colspan="5" class="text-center py-5 text-muted">
+                        <i class="bx bx-folder-open bx-lg"></i><br />
+                        No categories found
                     </td>
                 </tr>
             }
-        }
-        else
-        {
-            <tr>
-                <td colspan="5" class="text-center">No Post Found</td>
-            </tr>
-        }
-
-    </tbody>
-</table>
+        </tbody>
+    </table>
+</div>

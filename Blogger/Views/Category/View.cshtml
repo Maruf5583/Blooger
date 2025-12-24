@@ -1,0 +1,76 @@
+﻿@model Blogger.Models.Category
+
+@{
+    ViewData["Title"] = " View Category: " + Model.CategoryName;
+}
+
+     <div class="p-3 mb-2 bg-info text-dark">
+       <h4 class="mb-0">
+       <i class="bx bx-view-alt"></i> View Category: @Model?.CategoryName
+        </h4>
+      </div>
+<div>
+    <h4>Catagory</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2"> Catagory Imags  </dt>
+        <dd class="col-sm-10">
+            <img src="~/Imgs/Category/@Model.FeaturedImage" class="w-25" />
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.CategoryName)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.CategoryName)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Description)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Description)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Slug)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Slug)
+        </dd>
+
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.CreatedAt)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.CreatedAt)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Status)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Status)
+        </dd>
+        <dt class="col-sm-2">
+            Number of Posts
+        </dt>
+        <dd class="col-sm-10">
+            <strong>@Model.Posts.Count</strong> post(s) in this category
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.IsActive)
+        </dt>
+        <dd class="col-sm-10">
+            @if (Model.IsActive)
+            {
+                <span class="badge bg-success text-white">Active</span>
+            }
+            else
+            {
+                <span class="badge bg-danger text-white">Inactive</span>
+            }
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>

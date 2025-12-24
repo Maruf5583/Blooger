@@ -16,16 +16,24 @@
                         <span>Dashboards</span>
                     </a>
                 </li>
-
+              
                 <!-- List -->
                 <li>
                     <a asp-controller="Post" asp-action="List" class="waves-effect">
                         <i class="bx bx-calendar"></i>
-                        <span>List</span>
+                        <span>Post</span>
                     </a>
                 </li>
                 @if (User.IsInRole("Admin") || User.IsInRole("Moderator"))
                 {
+
+                    <!-- Category -->
+                    <li>
+                        <a asp-controller="Category" asp-action="List" class="waves-effect">
+                            <i class="bx bx-calendar"></i>
+                            <span>Catagory</span>
+                        </a>
+                    </li>
                     <li>
                         <a asp-controller="Role" asp-action="List" class="waves-effect">
                             <i class="bx bx-calendar"></i>

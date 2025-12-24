@@ -16,15 +16,15 @@ namespace Blogger.ViewModels
         public string Email { get; set; }
 
 
-        [Required(ErrorMessage ="password is requird ")]
-        [StringLength(40,MinimumLength =8, ErrorMessage="the {0} Must be at {2} and one ")]
+        [Required(ErrorMessage = "Password is required")]
         [DataType(DataType.Password)]
-        [Compare("ConfirmPassword",ErrorMessage ="Password does not Match")]
+        [StringLength(100, MinimumLength = 6, ErrorMessage = "Password must be at least 6 characters")]
         public string Password { get; set; }
 
-        [Required (ErrorMessage ="confirm pasword is reqird")]
+        [Required(ErrorMessage = "Confirm password is required")]
         [DataType(DataType.Password)]
         [Display(Name = "Confirm Password")]
+        [Compare("Password", ErrorMessage = "Password and confirmation do not match")]
         public string ConfirmPassword { get; set; }
     }
 }

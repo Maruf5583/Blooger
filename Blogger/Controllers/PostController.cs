@@ -64,20 +64,20 @@ namespace Blogger.Controllers
       
         public async Task<IActionResult> Create()
         {
-            
+
             ViewBag.CategoryList = await _context.Categories
-                .Where(c => c.IsActive) 
-                .Select(c => new SelectListItem
+                .Where(catagory => catagory.IsActive)
+                .Select(catagory => new SelectListItem
                 {
-                    Value = c.Id.ToString(),
-                    Text = c.CategoryName
+                    Value = catagory.Id.ToString(),
+                    Text = catagory.CategoryName
                 })
                 .ToListAsync();
 
             return View();
         }
 
-        [HttpPost]
+            [HttpPost]
             [ValidateAntiForgeryToken]
             public async Task<IActionResult> Create(Post post, IFormFile blogImage)
             {

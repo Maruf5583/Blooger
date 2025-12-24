@@ -129,7 +129,7 @@ namespace Blogger.Controllers
         [HttpGet]
         [HttpPost]
 
-        [AllowAnonymous]
+        
         public async Task<IActionResult> IsEmailAddressExists(string Email)
         {
             if (!string.IsNullOrEmpty(Email))
@@ -142,7 +142,7 @@ namespace Blogger.Controllers
                 
                 }
 
-                return Json(false);
+                return Json(true);
             }
             return BadRequest();
         }
